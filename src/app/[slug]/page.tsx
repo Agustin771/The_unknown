@@ -1,0 +1,6 @@
+import {notFound} from 'next/navigation';import Card from '@/components/Card';import {getArticles} from '@/lib/articles';import {categories} from '@/lib/site';import {pages} from '@/lib/pages';
+export const dynamicParams=false;
+export const generateStaticParams=()=>[...Object.keys(categories),...Object.keys(pages)].map(slug=>({slug}));
+type P={params:Promise<{slug:string}>};
+export async function generateMetadata({params}:P){const {slug}=await params;const t=categories[slug]||pages[slug]?.title;return {title:t,description:pages[slug]?.sections[0][1].slice(0,150)||`${t} stories from The Unknown.`,alternates:{canonical:`/${slug}`}}}
+export default async function Page({params}:P){const {slug}=await params;if(pages[slug])return <div className="wrap max-w-3xl py-14"><h1 className="mb-6 text-4xl">{pages[slug].title}</h1>{pages[slug].sections.map(([h,t])=><section key={h}><h2 className="mb-2 mt-8 text-2xl">{h}</h2><p className="text-lg leading-8">{t}</p></section>)}</div>;if(!categories[slug])notFound();const list=getArticles().filter(a=>a.category===slug);return <div className="wrap py-14"><h1 className="mb-8 text-4xl">{categories[slug]}</h1><div className="grid gap-8 md:grid-cols-2">{list.length?list.map(a=><Card key={a.slug} a={a}/>):<p className="text-mute">No stories here yet.</p>}</div></div>}

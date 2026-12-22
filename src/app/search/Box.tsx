@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';import Link from 'next/link';
+export default function Box({items}:{items:{slug:string;title:string;text:string}[]}){const [q,setQ]=useState('');const r=items.filter(i=>i.text.includes(q.toLowerCase()));return <div className="wrap max-w-3xl py-14"><label htmlFor="q" className="font-serif text-3xl">Search stories</label><input id="q" value={q} onChange={e=>setQ(e.target.value)} className="my-6 w-full border border-line bg-card p-3"/>{r.map(i=><p key={i.slug} className="py-2"><Link href={`/articles/${i.slug}`}>{i.title}</Link></p>)}{!r.length&&<p>No stories match. Try another word.</p>}</div>}

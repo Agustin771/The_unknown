@@ -1,0 +1,1 @@
+# Deployment\nPush to GitHub, import the repo in Vercel, add the variables from .env.example (NEXT_PUBLIC_SITE_URL = your domain), add the domain under Settings > Domains and check HTTPS. Then verify the domain in Search Console and submit /sitemap.xml.

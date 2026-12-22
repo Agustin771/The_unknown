@@ -1,0 +1,4 @@
+import fs from 'fs';import path from 'path';import matter from 'gray-matter';
+export type Article={slug:string;title:string;excerpt:string;category:string;author:string;publicationDate:string;updatedDate:string;seoTitle:string;seoDescription:string;tags:string[];featured:boolean;sources:{title:string;url:string}[];readingTime:number;coverImage?:string;imageAlt?:string;imageCredit?:string;body:string};
+const dir=path.join(process.cwd(),'content');
+export function getArticles():Article[]{return fs.readdirSync(dir).filter(f=>f.endsWith('.mdx')).map(f=>{const {data,content}=matter(fs.readFileSync(path.join(dir,f),'utf8'));return {...data,slug:f.slice(0,-4),body:content,readingTime:Math.ceil(content.split(/\s+/).length/220)} as Article}).sort((a,b)=>b.publicationDate.localeCompare(a.publicationDate))}

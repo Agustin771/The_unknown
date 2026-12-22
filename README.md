@@ -1,0 +1,1 @@
+# The Unknown\nRequires Node 20+.\n\n    npm install\n    npm run dev   # http://localhost:3000\n    npm run build\n\nNew article: add a .mdx file to content/ copying the header of an existing one. Replace every [PLACEHOLDER] before publishing.

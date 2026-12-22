@@ -1,0 +1,1 @@
+export default {content:['./src/**/*.tsx'],theme:{extend:{colors:{bg:'#090A0F',alt:'#11131B',card:'#171A24',ink:'#F5F5F5',mute:'#A3A6B3',gold:'#C6A15B',line:'#292D39'},fontFamily:{serif:['Iowan Old Style','Palatino Linotype','Georgia','serif']}}},plugins:[]};
